@@ -16,9 +16,10 @@ class Simple_Traditional_Menu_Settings{
         query_end = ": ";
     }
 };
-
 class Simple_Traditional_Menu{
     string title, query, cache;
+    string longest_string;
+    int longest_len;
     vector<string> options;
     Simple_Traditional_Menu_Settings settings;
     
@@ -27,6 +28,16 @@ class Simple_Traditional_Menu{
         this -> title = title;
         this -> query = query;
         this -> options = options;
+
+        longest_len = title.length();
+        longest_string = title;
+        int i;
+        for (i = 0; i < options.size(); i++){
+            if (options[i].length() > longest_len) {
+                longest_len = options[i].length();
+                longest_string = options[i];
+            }
+        }
     }
 
     void set_settings(Simple_Traditional_Menu_Settings settings){
@@ -59,6 +70,10 @@ class Simple_Traditional_Menu{
             cache += query + settings.query_end;
         }
 
+        else if (style == "classic") {
+            int width = longest_len + 2;
+        }
+
     }
 
     void display(bool clear = false){
@@ -78,18 +93,22 @@ class Simple_Traditional_Menu{
     }
 };
 
-int main(){
-    Simple_Traditional_Menu_Settings s;
-    Simple_Traditional_Menu menu(
-        "The Game Library",
-        {"Log In", "Sign Up", "Edit Account", "Saved Accounts", "Exit"},
-        "Choose an option"
-    );
+class Simple_Modern_Menu{
+    string title;
+    vector<string> options;
+    vector<string> cache;
 
-    s.query_end = " -> ";
-    menu.set_settings(s);
-    menu.update();
-    menu.display();
-    menu.handle_input();
+    public:
+    Simple_Modern_Menu(string title, vector<string> options){
+        this -> title = title;
+        this -> options = options;
+    }
+};
+
+int main(){
+    Simple_Modern_Menu menu(
+        "The Game Library",
+        {"Log In", "Exit"}
+    );
     return 0;
 }
