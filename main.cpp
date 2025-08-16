@@ -15,26 +15,10 @@ class Simple_Traditional_Menu_Settings{
         spacing_after_options = 2;
         query_end = ": ";
     }
-
-    void set_spacing_after_title(int n){
-        spacing_after_title = n;
-    }
-
-    void set_spacing_after_options(int n){
-        spacing_after_options = n;
-    }
-
-    void set_spacing_betn_options(int n){
-        spacing_betn_options = n;
-    }
-
-    void set_query_end(string s){
-        query_end = s;
-    }
 };
 
 class Simple_Traditional_Menu{
-    string title, query;
+    string title, query, cache;
     vector<string> options;
     Simple_Traditional_Menu_Settings settings;
     
@@ -54,17 +38,32 @@ class Simple_Traditional_Menu{
         for (i = 0; i < no_of_times; i++) cout << a;
     }
 
+    string multiply_char(int by = 1, string a = "\n"){
+        int i;
+        string n;
+        for (i = 0; i < by; i++) n += a; 
+        return n;
+    }
+
+    void update(string style = "NONE"){
+        int i;
+        cache = "";
+
+        if (style == "NONE") {
+            cache += title + multiply_char(settings.spacing_after_title);
+            for (i = 0; i < options.size(); i++){
+                cache += to_string(i + 1) + ". " + options[i];
+                if (i != options.size() - 1) cache += multiply_char(settings.spacing_betn_options);
+            }
+            cache += multiply_char(settings.spacing_after_options);
+            cache += query + settings.query_end;
+        }
+
+    }
+
     void display(bool clear = false){
         if (clear) system("cls");
-        int i, j;
-        cout << title;
-        print_char(settings.spacing_after_title);
-        for (i = 0; i < options.size(); i++){
-            cout << i + 1 << ". " << options[i];
-            if (i != options.size() - 1) print_char(settings.spacing_betn_options);
-        }
-        print_char(settings.spacing_after_options);
-        cout << query << settings.query_end;
+        cout << cache;
     }
 
     int handle_input(bool handle_error = true){
@@ -80,13 +79,17 @@ class Simple_Traditional_Menu{
 };
 
 int main(){
+    Simple_Traditional_Menu_Settings s;
     Simple_Traditional_Menu menu(
-        "Main Menu", {"Play", "Log Out"}, "Enter a choice"
+        "The Game Library",
+        {"Log In", "Sign Up", "Edit Account", "Saved Accounts", "Exit"},
+        "Choose an option"
     );
-    Simple_Traditional_Menu_Settings settings;
-    menu.set_settings(settings);
 
-    menu.display(true);
-    int ch = menu.handle_input();
+    s.query_end = " -> ";
+    menu.set_settings(s);
+    menu.update();
+    menu.display();
+    menu.handle_input();
     return 0;
 }
